@@ -6,10 +6,10 @@ import { DateTime } from 'luxon'
 
 import Stack from '@mui/material/Stack'
 import Table from '@mui/material/Table'
-import TableHead from '@mui/material/TableHead'
-import TableBody from '@mui/material/TableBody'
-import TableRow from '@mui/material/TableRow'
-import TableCell from '@mui/material/TableCell'
+import THead from '@mui/material/TableHead'
+import TBody from '@mui/material/TableBody'
+import TR from '@mui/material/TableRow'
+import TD from '@mui/material/TableCell'
 import IconButton from '@mui/material/IconButton'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
@@ -108,25 +108,25 @@ export default function BoundariesCard({ boundaries, boundary, setBoundaryIndex 
     <form onSubmit={handleSubmit(handleSave)}>
       <Stack gap={2} alignItems="flex-end">
           <Table>
-            {heading && <TableHead>
-              <TableRow>
-                <TableCell colSpan={2} sx={{ ...editing ? { borderBottom: 'none' } : {} }}>
+            {heading && <THead>
+              <TR>
+                <TD colSpan={2} sx={{ ...editing ? { borderBottom: 'none' } : {} }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}>
                     <Typography variant="h5">{heading}</Typography>
                     <IconButton onClick={() => setEditing(!editing)}>
                       {editing ? <CloseIcon /> : <EditIcon />}
                     </IconButton>
                   </Stack>
-                </TableCell>
-              </TableRow>
-            </TableHead>}
-            <TableBody>
+                </TD>
+              </TR>
+            </THead>}
+            <TBody>
               {boundaryFields.map((b, i) =>
-                <TableRow key={i}>
-                  <TableCell sx={{ width: '50%', ...editing ? { py: 0.81, borderBottom: 'none' } : {} }}>
+                <TR key={i}>
+                  <TD sx={{ width: '50%', ...editing ? { py: 0.81, borderBottom: 'none' } : {} }}>
                     {b.label}
-                  </TableCell>
-                  <TableCell sx={{ pl: 1.5, ...editing ? { py: 0.81, pl: 0, borderBottom: 'none' } : {} }}>
+                  </TD>
+                  <TD sx={{ pl: 1.5, ...editing ? { py: 0.81, pl: 0, borderBottom: 'none' } : {} }}>
                     {editing
                       ? <FormField
                           form={form}
@@ -136,9 +136,9 @@ export default function BoundariesCard({ boundaries, boundary, setBoundaryIndex 
                           required
                         />
                       : getValue(b.name, b.type)}
-                  </TableCell>
-                </TableRow>)}
-            </TableBody>
+                  </TD>
+                </TR>)}
+            </TBody>
           </Table>
           {editing &&
             <Button variant="contained" type="submit" loading={loading} disableRipple>Save</Button>}

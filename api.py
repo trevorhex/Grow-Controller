@@ -5,7 +5,7 @@ from lib.db import *
 app = Flask(__name__)
 
 #
-# GET /flush or GET /flush/:flush_id
+# GET /flushes/current or GET /flushes/<int:flush_id>
 #
 @app.route('/flushes/current', methods=['GET'])
 @app.route('/flushes/<int:flush_id>', methods=['GET'])

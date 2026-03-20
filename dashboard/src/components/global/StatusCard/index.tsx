@@ -6,9 +6,9 @@ import { DateTime } from 'luxon'
 import Stack from '@mui/material/Stack'
 import Button from '@mui/material/Button'
 import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableRow from '@mui/material/TableRow'
-import TableCell from '@mui/material/TableCell'
+import TBody from '@mui/material/TableBody'
+import TR from '@mui/material/TableRow'
+import TD from '@mui/material/TableCell'
 
 import Card from '@/components/global/Card'
 import { Flush, Stage } from '@/interfaces/Flush'
@@ -50,24 +50,24 @@ export default function StatusCard({ flush }: StatusCardProps) {
         </Button>}
       </Stack>
       <Table>
-        <TableBody>
-          <TableRow>
-            <TableCell width="50%">Status</TableCell>
-            <TableCell>{active ? 'Active' : 'Inactive'}</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Stage</TableCell>
-            <TableCell>{flush.stage === Stage.Pinning ? 'Pinning' : 'Fruiting'}</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Started</TableCell>
-            <TableCell>{formatDate(flush.start_datetime)}</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Ended</TableCell>
-            <TableCell>{formatDate(flush.end_datetime)}</TableCell>
-          </TableRow>
-        </TableBody>
+        <TBody>
+          <TR>
+            <TD width="50%">Status</TD>
+            <TD>{active ? 'Active' : 'Inactive'}</TD>
+          </TR>
+          <TR>
+            <TD>Stage</TD>
+            <TD>{flush.stage === Stage.Pinning ? 'Pinning' : 'Fruiting'}</TD>
+          </TR>
+          <TR>
+            <TD>Started</TD>
+            <TD>{formatDate(flush.start_datetime)}</TD>
+          </TR>
+          <TR>
+            <TD>Ended</TD>
+            <TD>{formatDate(flush.end_datetime)}</TD>
+          </TR>
+        </TBody>
       </Table>
     </Stack>
   </Card>
